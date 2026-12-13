@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { createClient } from "@/utils/supabase/client";
 import { inputClass } from "@/components/AuthCard";
 import { SegmentedControl } from "@/components/ui/SegmentedControl";
+import { PasswordInput } from "@/components/ui/PasswordInput";
 
 type Mode = "signIn" | "signUp";
 
@@ -26,6 +27,9 @@ function translateAuthError(message: string): string {
   if (m.includes("invalid login credentials")) return "Email ou mot de passe incorrect.";
   if (m.includes("email not confirmed")) {
     return "Votre adresse email n'est pas encore confirmée. Vérifiez votre boîte mail (et vos spams).";
+  }
+  if (m.includes("error sending") || m.includes("not authorized")) {
+    return "L'email de confirmation n'a pas pu être envoyé. Contactez un administrateur.";
   }
   if (m.includes("rate limit") || m.includes("too many")) {
     return "Trop de tentatives. Patientez quelques minutes avant de réessayer.";
@@ -140,12 +144,12 @@ export function AuthForm({ initialMessage }: { initialMessage?: string }) {
         <label className="text-md" htmlFor="password">
           Mot de passe
         </label>
-        <input
+        <PasswordInput
           id="password"
           name="password"
-          type="password"
           autoComplete={mode === "signIn" ? "current-password" : "new-password"}
-          className={`${inputClass} ${mode === "signUp" ? "mb-1" : "mb-2"}`}
+          className={inputClass}
+          wrapperClassName={mode === "signUp" ? "mb-1" : "mb-2"}
           placeholder="••••••••"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
@@ -160,12 +164,12 @@ export function AuthForm({ initialMessage }: { initialMessage?: string }) {
             <label className="text-md" htmlFor="confirmPassword">
               Confirmer le mot de passe
             </label>
-            <input
+            <PasswordInput
               id="confirmPassword"
               name="confirmPassword"
-              type="password"
               autoComplete="new-password"
-              className={`${inputClass} mb-4`}
+              className={inputClass}
+              wrapperClassName="mb-4"
               placeholder="••••••••"
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}

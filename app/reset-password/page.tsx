@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/utils/supabase/client";
 import AuthCard, { inputClass, primaryButtonClass } from "@/components/AuthCard";
+import { PasswordInput } from "@/components/ui/PasswordInput";
 
 const MIN_PASSWORD_LENGTH = 8;
 
@@ -73,9 +74,8 @@ export default function ResetPasswordPage() {
         <label htmlFor="password" className="text-md">
           Nouveau mot de passe
         </label>
-        <input
+        <PasswordInput
           id="password"
-          type="password"
           autoComplete="new-password"
           className={inputClass}
           placeholder="••••••••"
@@ -88,9 +88,8 @@ export default function ResetPasswordPage() {
         <label htmlFor="confirmPassword" className="text-md">
           Confirmer le mot de passe
         </label>
-        <input
+        <PasswordInput
           id="confirmPassword"
-          type="password"
           autoComplete="new-password"
           className={inputClass}
           placeholder="••••••••"
