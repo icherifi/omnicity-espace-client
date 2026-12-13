@@ -4,13 +4,17 @@ import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/utils/supabase/client";
+import { inputClass } from "@/components/AuthCard";
+import { SegmentedControl } from "@/components/ui/SegmentedControl";
 
 type Mode = "signIn" | "signUp";
 
 const MIN_PASSWORD_LENGTH = 8;
 
-const inputClass =
-  "rounded-md px-4 py-2 bg-background border-foreground border-2 focus:outline-none focus:ring-2 focus:ring-[#7B6EF6] focus:border-transparent transition-all";
+const MODE_OPTIONS = [
+  { value: "signIn", label: "Se connecter" },
+  { value: "signUp", label: "Créer un compte" },
+] as const;
 
 const initialMessages: Record<string, string> = {
   "session-expired": "Votre session a expiré, merci de vous reconnecter.",
@@ -110,22 +114,12 @@ export function AuthForm({ initialMessage }: { initialMessage?: string }) {
 
   return (
     <div className="flex flex-col w-full gap-4 text-foreground">
-      <div className="grid grid-cols-2 rounded-md border border-foreground/20 p-1" role="tablist">
-        {(["signIn", "signUp"] as const).map((tab) => (
-          <button
-            key={tab}
-            type="button"
-            role="tab"
-            aria-selected={mode === tab}
-            onClick={() => switchMode(tab)}
-            className={`rounded px-3 py-2 text-sm font-medium transition-colors ${
-              mode === tab ? "bg-[#AF80FF] text-white" : "hover:bg-foreground/5"
-            }`}
-          >
-            {tab === "signIn" ? "Se connecter" : "Créer un compte"}
-          </button>
-        ))}
-      </div>
+      <SegmentedControl
+        aria-label="Connexion ou création de compte"
+        options={MODE_OPTIONS}
+        value={mode}
+        onValueChange={switchMode}
+      />
 
       <form onSubmit={onSubmit} className="flex flex-col gap-2" noValidate={false}>
         <label className="text-md" htmlFor="email">
