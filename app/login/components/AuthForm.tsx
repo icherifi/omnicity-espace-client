@@ -20,6 +20,7 @@ const MODE_OPTIONS = [
 const initialMessages: Record<string, string> = {
   "session-expired": "Votre session a expiré, merci de vous reconnecter.",
   "account-created": "Votre mot de passe a été mis à jour. Vous pouvez vous connecter.",
+  "email-confirmed": "Votre adresse email est confirmée. Connectez-vous pour continuer.",
 };
 
 function translateAuthError(message: string): string {

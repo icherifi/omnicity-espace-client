@@ -24,9 +24,14 @@ export default function AuthErrorPage({
         </p>
       )}
       {isRecovery && (
-        <Link href="/login" className={secondaryButtonClass}>
-          Retour à la connexion
-        </Link>
+        <>
+          <p className="text-sm text-center text-foreground/70">
+            Ouvrez le nouveau lien dans le navigateur où vous faites la demande.
+          </p>
+          <Link href="/login" className={secondaryButtonClass}>
+            Retour à la connexion
+          </Link>
+        </>
       )}
     </AuthCard>
   );
