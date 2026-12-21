@@ -1,3 +1,6 @@
+import { apiFetch } from "@/utils/apiFetch";
+import { getToken } from "@/utils/supabase/client";
+
 export type Professional = {
   id: number;
   name: string;
@@ -60,7 +63,7 @@ export const RGE_DOMAINS = {
   "Carrelage": ["carrelage", "carreleur", "faïence"]
 };
 
-export const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:6300/api";
+export const API_BASE = `${process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:6300"}/api`;
 
 export const shuffle = <T,>(arr: T[]): T[] => [...arr].sort(() => Math.random() - 0.5);
 
@@ -407,7 +410,9 @@ export const loadSearchResults = async (
 
     const url = `${API_BASE}/rge/search?${urlParams.toString()}`;
     
-    const res = await fetch(url);
+    // Our API only answers signed-in, activated accounts.
+    const token = await getToken();
+    const res = await apiFetch(url, { headers: { Authorization: `Bearer ${token}` } });
     if (!res.ok) {
       handleApiError(res);
     }
