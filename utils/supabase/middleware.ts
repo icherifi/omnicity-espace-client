@@ -64,6 +64,7 @@ export const updateSession = async (request: NextRequest) => {
   } = await supabase.auth.getUser();
 
   const { pathname } = request.nextUrl;
+  // /confidentialite is the privacy policy linked from the App Store listing: it must stay public.
   // /internal/* is opened by the server-side staging renderer (headless browser, no session);
   // it is protected by its own shared secret instead.
   const isPublic =
@@ -71,6 +72,7 @@ export const updateSession = async (request: NextRequest) => {
     pathname.startsWith("/auth") ||
     pathname === "/forgot-password" ||
     pathname === "/reset-password" ||
+    pathname === "/confidentialite" ||
     pathname.startsWith("/internal");
 
   if (!user && !isPublic) {
